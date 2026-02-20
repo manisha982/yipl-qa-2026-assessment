@@ -1,0 +1,199 @@
+{
+  "info": {
+    "_postman_id": "5923436a-881e-4ac4-9061-94e4d9184801",
+    "name": "manisha",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "47881326"
+  },
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "User Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "let jsonData = pm.response.json();\r",
+                  "let token = jsonData.data.token;\r",
+                  "pm.environment.set('accessToken', token);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\":\"manishaagiri456@gmail.com\",\r\n    \"password\":\"Manisha@123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}users/login",
+              "host": [
+                "{{baseUrl}}users"
+              ],
+              "path": [
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "user profile",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "test('Verify User Profile on Dashboard', async ({ page }) => {\r",
+                  "  // Login first\r",
+                  "  await page.goto('https://practice.expandtesting.com/notes/app/login');\r",
+                  "  await page.fill('[data-testid=\"login-email\"]', 'manishaagiri456@gmail.com');\r",
+                  "  await page.fill('[data-testid=\"login-password\"]', 'Manisha@123');\r",
+                  "  await page.click('[data-testid=\"login-submit\"]');\r",
+                  "\r",
+                  "  // Go to Profile\r",
+                  "  await page.click('text=Profile');\r",
+                  "  await expect(page.locator('[data-testid=\"user-email\"]')).toHaveValue('manishaagiri456@gmail.com');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-auth-token",
+                "value": "{{accessToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}users/profile",
+              "host": [
+                "{{baseUrl}}users"
+              ],
+              "path": [
+                "profile"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "user Register",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// 1. Check if the account was created successfully (Status 200 or 201)\r",
+                  "pm.test(\"Status code is 200 or 201\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+                  "});\r",
+                  "\r",
+                  "// 2. Parse the response data to check details\r",
+                  "const jsonData = pm.response.json();\r",
+                  "\r",
+                  "// 3. Verify the API returned the correct name\r",
+                  "pm.test(\"Correct name is returned\", function () {\r",
+                  "    pm.expect(jsonData.data.name).to.eql(\"Manisha Giri\");\r",
+                  "});\r",
+                  "\r",
+                  "// 4. Verify the API returned the correct email\r",
+                  "pm.test(\"Correct email is returned\", function () {\r",
+                  "    pm.expect(jsonData.data.email).to.eql(\"manishaagiri456@gmail.com\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Manisha Giri\",\r\n    \"email\": \"manishaagiri456@gmail.com\",\r\n    \"password\": \"manisha@123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}user register",
+              "host": [
+                "{{baseUrl}}user register"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Note",
+      "item": [
+        {
+          "name": "New Request",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
